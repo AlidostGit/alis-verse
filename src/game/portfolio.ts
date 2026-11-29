@@ -233,17 +233,6 @@ export const LANDMARKS: readonly Landmark[] = [
     },
     roles: [
       {
-        title: 'IT Associate - Systems and Applications Support (Consulting)',
-        org: 'House and Hedges Real Estate',
-        dates: 'Sep 2024 - Jan 2025',
-        place: 'UAE, on-site',
-        points: [
-          'Built API data pipelines and KPI dashboards that replaced "check three spreadsheets and pray" with one source of truth.',
-          'Implemented Dolibarr ERP for HR, taking employee records fully paperless.',
-          'Scripted lead-data retrieval in Google Colab and built the scoring logic behind it.',
-        ],
-      },
-      {
         title: 'Performance Division Leader, Technical Project Management (AI)',
         org: 'Music Tribe',
         dates: 'Jan 2025 - Jan 2026',
@@ -325,6 +314,16 @@ export const LANDMARKS: readonly Landmark[] = [
     },
     roles: [
       {
+        title: 'IT Associate - Systems and Applications Support (Consulting)',
+        org: 'House and Hedges Real Estate',
+        dates: 'Sep 2024 - Jan 2025',
+        place: 'UAE, on-site',
+        points: [
+          'The consulting engagement that produced both builds below: data pipelines, KPI dashboards and a paperless HR system.',
+          'Scripted lead-data retrieval in Google Colab and built the scoring logic behind it.',
+        ],
+      },
+      {
         title: 'Property Finder myCRM WhatsApp lead reporting tool',
         org: 'House and Hedges Real Estate',
         dates: 'Sep 2024 - Jan 2025',
@@ -376,7 +375,7 @@ export const LANDMARKS: readonly Landmark[] = [
       },
     ],
     stats: [
-      { value: '7', label: 'featured builds' },
+      { value: '8', label: 'featured builds' },
       { value: '20K+', label: 'cases analysed (Argo)' },
       { value: '100%', label: 'paperless HR' },
     ],
