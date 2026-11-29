@@ -2017,6 +2017,14 @@ body[data-talking] .presence {
   font-size: 12px;
   color: #6b6159;
 }
+.panel-group {
+  margin: 0 0 12px;
+  font: 700 11px var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  filter: brightness(0.8);
+}
 .panel-role {
   margin: 0 0 20px;
   padding-left: 16px;

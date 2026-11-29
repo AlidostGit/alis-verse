@@ -27,6 +27,8 @@ export type Role = {
   dates: string
   place?: string
   points: string[]
+  /** Groups consecutive roles under a small section heading (e.g. "Consulting"). */
+  group?: string
 }
 
 export type Landmark = {
@@ -318,6 +320,7 @@ export const LANDMARKS: readonly Landmark[] = [
         org: 'House and Hedges Real Estate',
         dates: 'Sep 2024 - Jan 2025',
         place: 'UAE, on-site',
+        group: 'Consulting',
         points: [
           'The consulting engagement that produced both builds below: data pipelines, KPI dashboards and a paperless HR system.',
           'Scripted lead-data retrieval in Google Colab and built the scoring logic behind it.',
@@ -328,6 +331,7 @@ export const LANDMARKS: readonly Landmark[] = [
         org: 'House and Hedges Real Estate',
         dates: 'Sep 2024 - Jan 2025',
         place: 'Dubai, UAE',
+        group: 'Consulting',
         points: [
           'Python tool on the Property Finder Expert myCRM API that filters and exports WhatsApp lead data by agent and date range, replacing manual copy and paste.',
           'Built API data pipelines for real-time reporting, KPI dashboards and Google Colab scripts for lead data and lead scoring.',
@@ -337,6 +341,7 @@ export const LANDMARKS: readonly Landmark[] = [
         title: 'House and Hedges HRM (ERP): a digital transformation',
         org: 'Dolibarr ERP implementation',
         dates: 'Dec 2024 - 2025',
+        group: 'Consulting',
         points: [
           'Configured HRMS modules for records, documents, payroll tracking and compliance; led secure data migration.',
           'Automated expense claims, asset tracking and leave; added role-based access and a self-service portal.',
