@@ -11,6 +11,22 @@ import { CHAPTERS, LANDMARKS, type LandmarkId } from './game/portfolio'
 import { TouchControls } from './ui/touch'
 import { Ui, type CompassPip } from './ui/ui'
 
+// Plain-text fallback: wired independently of the 3D boot sequence below, so "View as text"
+// and the auto-reveal on a failed boot (see boot().catch()) both work even if WebGL is
+// unavailable or the scene never loads.
+const textFallback = document.getElementById('text-fallback')
+function openTextFallback(): void {
+  textFallback?.classList.add('is-open')
+}
+function closeTextFallback(): void {
+  textFallback?.classList.remove('is-open')
+}
+document.getElementById('view-as-text')?.addEventListener('click', openTextFallback)
+textFallback?.querySelector<HTMLElement>('[data-action="close-text-fallback"]')?.addEventListener('click', closeTextFallback)
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeTextFallback()
+})
+
 async function boot(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('#game')!
   const params = new URLSearchParams(location.search)

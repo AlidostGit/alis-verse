@@ -2357,3 +2357,140 @@ fieldset {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── Plain-text fallback: readable without WebGL, for recruiters, assistive tech and crawlers ── */
+.noscript-fallback {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  font: 16px/1.6 var(--body, Arial, sans-serif);
+  color: #2a241f;
+  background: #fbf7ef;
+}
+.noscript-fallback h1 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+.noscript-fallback h2 {
+  font-size: 18px;
+  margin: 28px 0 10px;
+}
+.noscript-fallback ul {
+  padding-left: 20px;
+  margin: 0;
+}
+.noscript-fallback li {
+  margin: 0 0 12px;
+}
+.noscript-fallback a {
+  color: #5c7cfa;
+}
+/* Visually hidden by default (clip technique): still in the DOM for screen readers and crawlers
+   that read raw HTML; "View as text" below reveals it as a normal readable overlay. */
+.text-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.text-fallback.is-open {
+  width: auto;
+  height: auto;
+  overflow: auto;
+  clip: auto;
+  white-space: normal;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  background: rgba(20, 18, 15, 0.72);
+  backdrop-filter: blur(4px);
+}
+.text-fallback-inner {
+  position: relative;
+  max-width: 680px;
+  width: 100%;
+  background: #fbf7ef;
+  color: #2a241f;
+  border-radius: 16px;
+  padding: 36px 32px;
+  font: 16px/1.6 var(--body, Arial, sans-serif);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.text-fallback-inner h2 {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+.text-fallback-inner h3 {
+  font-size: 17px;
+  margin: 26px 0 10px;
+}
+.text-fallback-headline {
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.text-fallback-inner ul {
+  padding-left: 20px;
+  margin: 0;
+}
+.text-fallback-inner li {
+  margin: 0 0 12px;
+}
+.text-fallback-links a {
+  color: #5c7cfa;
+  margin-right: 16px;
+}
+.text-fallback-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(35, 31, 27, 0.08);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.text-fallback-close:hover {
+  background: rgba(35, 31, 27, 0.16);
+}
+.view-as-text {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(20, 18, 15, 0.35);
+  color: #fff;
+  font: 600 12px var(--body, Arial, sans-serif);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.view-as-text:hover,
+.view-as-text:focus-visible {
+  opacity: 1;
+  background: rgba(20, 18, 15, 0.6);
+}
+/* Only needed to get to the text version from the boot/title screens; hidden once play begins
+   so it never collides with the HUD, pause or settings overlays. */
+body[data-screen='hud'] .view-as-text,
+body[data-screen='pause'] .view-as-text,
+body[data-screen='settings'] .view-as-text {
+  display: none;
+}
+@media (max-width: 480px) {
+  .text-fallback-inner {
+    padding: 28px 20px;
+    border-radius: 12px;
+  }
+}
