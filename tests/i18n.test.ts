@@ -13,4 +13,8 @@ describe('i18n', () => {
     expect(en['game.title']).toBe("Ali's Verse")
     expect(en['game.subtitle']).toBe("Explore Ali Dost's Career")
   })
+  test('chapter-count strings are driven by {total}, not a hard-coded number', () => {
+    expect(en['game.tagline']).toContain('{total}')
+    expect(en['caption.arrive']).toContain('{total}')
+  })
 })

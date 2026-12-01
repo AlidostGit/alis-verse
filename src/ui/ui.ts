@@ -107,7 +107,7 @@ export class Ui {
     this.q('.hint').classList.add('is-active')
   }
   caption(caption: Caption): void {
-    this.note(this.i18n.t(`caption.${caption}`))
+    this.note(this.i18n.t(`caption.${caption}`, { total: LANDMARKS.length }))
   }
   /** A quiet line of text under the reticle for a few seconds. */
   note(text: string): void {
@@ -410,8 +410,11 @@ export class Ui {
 
   // ─── helpers ────────────────────────────────────────────────────────────
   private translate(): void {
-    for (const el of this.root.querySelectorAll<HTMLElement>('[data-i18n]')) el.textContent = this.i18n.t(el.dataset.i18n!)
-    for (const el of this.root.querySelectorAll<HTMLElement>('[data-i18n-label]')) el.setAttribute('aria-label', this.i18n.t(el.dataset.i18nLabel!))
+    // {total} is available everywhere so chapter counts (tagline, arrival caption) are driven
+    // from LANDMARKS.length and cannot drift from the real landmark count.
+    const vars = { total: LANDMARKS.length }
+    for (const el of this.root.querySelectorAll<HTMLElement>('[data-i18n]')) el.textContent = this.i18n.t(el.dataset.i18n!, vars)
+    for (const el of this.root.querySelectorAll<HTMLElement>('[data-i18n-label]')) el.setAttribute('aria-label', this.i18n.t(el.dataset.i18nLabel!, vars))
     this.renderHint()
     this.focusKey = ''
     document.title = this.i18n.t('game.title')

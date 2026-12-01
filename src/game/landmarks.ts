@@ -468,7 +468,7 @@ function welcomeTexture(): THREE.CanvasTexture {
     wrap(g, 'AI-Native Building, Data and Customer Outcomes', 512, 384, 900, 40)
     g.fillStyle = '#6b5e52'
     g.font = 'italic 500 28px Figtree, sans-serif'
-    g.fillText(`${LANDMARKS.length - 1} chapters wait on this hill. Walk up to one and press E.`, 512, 488)
+    g.fillText(`${LANDMARKS.length} chapters wait on this hill. Walk up to one and press E.`, 512, 488)
   })
 }
 
