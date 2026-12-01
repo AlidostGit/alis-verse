@@ -25,6 +25,7 @@ Push this folder to a GitHub repository and import it in Vercel, or run `npx ver
 - `src/ui/ui.ts`, `src/styles/main.css` - menus, HUD and the chapter panel
 - `src/i18n/en.json` - interface text
 - `public/models/` - the six landmark 3D models (GLB)
+- `public/images/` - original investigation diagrams, including the survivorship-bias aircraft visuals
 
 Debug URL options: `?play` (skip title), `?chapter=motive` (open a chapter), `?q=low|medium|high` (graphics quality).
 

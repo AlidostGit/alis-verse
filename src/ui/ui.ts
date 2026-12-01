@@ -531,7 +531,15 @@ export function renderPanel(l: Landmark): string {
     .map((r, i) => {
       const meta = [r.org, r.dates, r.place].filter((x): x is string => !!x).map(e).join(' · ')
       const group = r.group && r.group !== l.roles[i - 1]?.group ? `<h4 class="panel-group">${e(r.group)}</h4>` : ''
-      return `${group}<section class="panel-role"><h3>${e(r.title)}</h3>${meta ? `<p class="panel-meta">${meta}</p>` : ''}<ul>${r.points.map(p => `<li>${e(p)}</li>`).join('')}</ul></section>`
+      const media = r.media?.length
+        ? `<div class="panel-media">${r.media
+            .map(
+              m =>
+                `<figure><img src="${e(m.src)}" alt="${e(m.alt)}" width="1200" height="760" loading="lazy" decoding="async"><figcaption>${e(m.caption)}</figcaption></figure>`,
+            )
+            .join('')}</div>`
+        : ''
+      return `${group}<section class="panel-role"><h3>${e(r.title)}</h3>${meta ? `<p class="panel-meta">${meta}</p>` : ''}<ul>${r.points.map(p => `<li>${e(p)}</li>`).join('')}</ul>${media}</section>`
     })
     .join('')
   const skills = `<div class="panel-skills">${l.skills.map(s => `<span>${e(s)}</span>`).join('')}</div>`

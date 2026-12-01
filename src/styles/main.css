@@ -2322,3 +2322,38 @@ fieldset {
 .panel-story-tale {
   font-style: italic;
 }
+
+/* Original investigation figures: visible evidence vs the missing cohort. */
+.panel-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.panel-media figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(35, 31, 27, 0.12);
+  border-radius: 12px;
+  background: #f4f1ea;
+  box-shadow: 0 3px 14px rgba(35, 31, 27, 0.06);
+}
+.panel-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 760;
+  object-fit: cover;
+}
+.panel-media figcaption {
+  padding: 10px 12px 12px;
+  color: #5c5249;
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .panel-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { CHAPTERS, LANDMARKS, PROFILE, landmark } from '../src/game/portfolio'
 import { PLACEMENTS } from '../src/game/landmarks'
+import { renderPanel } from '../src/ui/ui'
+import { existsSync } from 'node:fs'
 
 describe('portfolio content', () => {
   test('nine chapters with unique ids, colours and complete roles', () => {
@@ -17,6 +19,33 @@ describe('portfolio content', () => {
     const text = JSON.stringify(LANDMARKS)
     for (const s of ['The Waste Lab', 'Music Tribe', 'House and Hedges', 'Motive', 'KeepTruckin', 'MEPCO', 'AIESEC', 'NFC Institute', 'Project Argo', 'Sydney Alvarez', 'Marcus Aurelius', 'Anthropic', 'Lara Hussein', 'Ceylan'])
       expect(text).toContain(s)
+  })
+
+  test('data investigations explain survivorship bias with bundled accessible figures', ()=>{
+    const projects = landmark('projects')
+    const investigation = projects.roles.find(r => r.group === 'Data investigations')
+    expect(investigation).toBeDefined()
+    if (!investigation) return
+    const explanation = investigation.points.join(' ')
+    expect(explanation).toContain('Abraham Wald')
+    expect(explanation).toContain('never came back')
+    expect(explanation).toContain('survivorship bias')
+    expect(explanation).toContain('missing records')
+    const media = investigation.media
+    expect(media).toBeDefined()
+    if (!media) return
+    expect(media).toHaveLength(2)
+    const html = renderPanel(projects)
+    for (const m of media) {
+      expect(m.src.startsWith('/images/')).toBe(true)
+      expect(existsSync(`public${m.src}`)).toBe(true)
+      expect(m.alt.length).toBeGreaterThan(40)
+      expect(m.caption.length).toBeGreaterThan(30)
+      expect(html).toContain(m.src)
+      expect(html).toContain(m.caption)
+    }
+    expect(html).toContain('panel-media')
+    expect(html).toContain('loading="lazy"')
   })
   test('gaming and game development are presented as hobbies, not professional skills', () => {
     const play = landmark('play')
