@@ -29,4 +29,4 @@ Push this folder to a GitHub repository and import it in Vercel, or run `npx ver
 
 Debug URL options: `?play` (skip title), `?chapter=motive` (open a chapter), `?q=low|medium|high` (graphics quality).
 
-Fonts: Sora and Figtree (SIL OFL 1.1). Hilltop scene remixed from the Faraway showcase.
+Fonts: Sora and Figtree (SIL OFL 1.1).
