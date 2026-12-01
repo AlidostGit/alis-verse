@@ -286,4 +286,7 @@ boot().catch(err => {
     const el = document.getElementById('ui')
     if (el) el.innerHTML = `<div class="fatal"><p>Ali's Verse could not start. Please try a recent Chrome, Edge, Safari or Firefox.<br><small>${message.replace(/[<>&]/g, '')}</small></p></div>`
   }
+  // WebGL unavailable or the scene failed to load: show the readable text version instead of a
+  // blank or stuck boot screen.
+  openTextFallback()
 })
