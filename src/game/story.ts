@@ -68,8 +68,8 @@ export const BOOK: Book = {
       ],
       [
         ['fox', 'You came back. Most people only come back when something is broken.'],
-        ['fox', 'At Motive, Ali led a developer support team that kept SLA compliance above 98 percent.'],
-        ['fox', 'The other 2 percent were tickets that said "it does not work" and nothing else.'],
+        ['fox', 'At Motive, Ali led a developer support team that kept 95%+ SLA compliance as a team lead.'],
+        ['fox', 'The other 5 percent were tickets that said "it does not work" and nothing else.'],
       ],
       [
         ['fox', 'Ali likes to say: systems do not fail, people do. So take care of the people first.'],
@@ -79,6 +79,7 @@ export const BOOK: Book = {
     ],
     tamed: [
       [['fox', 'Have you opened the laptop yet? It holds the side projects. Some even have documentation.']],
+      [['fox', 'Ali investigates data the way I investigate a rustle in the grass. He asks what is missing. The laptop has a whole plane theory about it.']],
       [['fox', 'The bookshelf is full of certifications. Ali collects them the way I collect sticks.']],
       [['fox', 'The bar at the top of your screen points to unread chapters. It is basically a roadmap, but honest.']],
       [['fox', 'The green truck is The Waste Lab. Yes, a real product, with real users, and real compost.']],

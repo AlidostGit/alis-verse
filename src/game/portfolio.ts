@@ -29,6 +29,8 @@ export type Role = {
   points: string[]
   /** Groups consecutive roles under a small section heading (e.g. "Consulting"). */
   group?: string
+  /** Original, locally bundled figures shown inside this project or investigation. */
+  media?: { src: string; alt: string; caption: string }[]
 }
 
 export type Landmark = {
@@ -101,7 +103,7 @@ export const LANDMARKS: readonly Landmark[] = [
     stats: [
       { value: '8+', label: 'years in tech' },
       { value: '3,800+', label: 'SKUs forecast with AI' },
-      { value: '98%', label: 'SLA kept as a team lead' },
+      { value: '95%+', label: 'SLA compliance as a team lead' },
       { value: '1,867', label: 'LinkedIn followers' },
     ],
     skills: ['Technical leadership', 'Product discovery', 'AI-native building', 'Data platforms', 'Customer outcomes'],
@@ -162,7 +164,7 @@ export const LANDMARKS: readonly Landmark[] = [
     intro:
       'A pile of tired machines and the electronic logging devices (ELDs) that once rode in thousands of trucks, each one a ticket that got solved. From troubleshooting ELDs to leading a developer support pod for enterprise API integrations.',
     story: {
-      tale: 'Ali joined KeepTruckin to troubleshoot logging devices in trucks and left Motive leading a pod of engineers. Looking back, the university help desk was just the free trial. The paid version came with Jira, 98 percent SLA and partners who said "it does not work" with total confidence.',
+      tale: 'Ali joined KeepTruckin to troubleshoot logging devices in trucks and left Motive leading a pod of engineers. Looking back, the university help desk was just the free trial. The paid version came with Jira, 95%+ SLA compliance and partners who said "it does not work" with total confidence.',
       learned: 'REST APIs, OAuth and webhooks by day; at night, that one good knowledge article saves fifty future tickets. This is also where he caught the product bug: carrying partner pain into Product and Engineering and watching the API get better.',
     },
     roles: [
@@ -172,7 +174,7 @@ export const LANDMARKS: readonly Landmark[] = [
         dates: 'May 2023 - Sep 2024',
         place: 'Remote',
         points: [
-          'Led a team of 6 engineers supporting enterprise API integrations, keeping SLA compliance above 98%.',
+          'Led a team of 6 engineers supporting enterprise API integrations, keeping 95%+ SLA compliance as a team lead.',
           'Cut ticket resolution time by 20% with 50+ knowledge articles and developer onboarding environments.',
           'Acted as Solutions Engineer for enterprise and insurance partners; improved onboarding efficiency by 20% with Postman and sandboxes.',
           'Delivered Motive Data Bridge integrations for 10+ third-party applications.',
@@ -185,7 +187,7 @@ export const LANDMARKS: readonly Landmark[] = [
         dates: 'Nov 2022 - May 2023',
         place: 'Remote',
         points: [
-          'Resolved 50+ daily API integration issues for enterprise developers at 98% SLA compliance.',
+          'Resolved 50+ daily API integration issues for enterprise developers at 95%+ SLA compliance.',
           'Guided 20+ partners through OAuth 2.0, webhook setup and endpoint troubleshooting; cut onboarding time by 25%.',
           'Supported 30+ enterprise product demos and mentored 4 junior engineers as Acting Lead.',
         ],
@@ -214,7 +216,7 @@ export const LANDMARKS: readonly Landmark[] = [
     ],
     stats: [
       { value: '6', label: 'engineers led' },
-      { value: '98%+', label: 'SLA compliance' },
+      { value: '95%+', label: 'SLA compliance as a team lead' },
       { value: '20%', label: 'faster ticket resolution' },
       { value: '10+', label: 'Data Bridge integrations' },
     ],
@@ -309,12 +311,35 @@ export const LANDMARKS: readonly Landmark[] = [
     kicker: 'Chapter 5 · Things built along the way',
     heading: 'Selected projects',
     intro:
-      'A laptop left open on a rock, its screen full of side quests. Each one replaced manual work with a tool people actually used.',
+      'A laptop left open on a rock, its screen full of side quests and data investigations. Each one replaced manual work with a tool people actually used—or challenged the evidence behind a decision.',
     story: {
       tale: 'Ali has a simple rule: if he copies and pastes the same thing twice, the third time is a Python script. This laptop is what happens when you follow that rule for six years.',
-      learned: 'Side projects are where product sense gets practised: find the boring task, talk to the person who hates it most, and build the smallest thing that makes it disappear.',
+      learned: 'Side projects are where product sense gets practised: find the boring task, talk to the person who hates it most, and build the smallest useful thing. Investigations get the same treatment: before acting on a dashboard, ask which people, failures and missing records never made it into the data.',
     },
     roles: [
+      {
+        title: 'The missing aircraft: data as an investigation',
+        org: 'Analytical mindset · Survivorship bias',
+        dates: 'A way of working',
+        group: 'Data investigations',
+        points: [
+          'Ali enjoys using data to investigate, not simply to report. His favourite question is: what evidence is missing, and who or what never survived long enough to be counted?',
+          'In the classic WWII example, analysts mapped bullet damage on aircraft that returned. Reinforcing only those damaged areas would ignore the aircraft that never came back. The lesson associated with statistician Abraham Wald was to consider the unscathed areas on the survivors: damage there may have been fatal on the missing planes.',
+          'That is survivorship bias. Ali applies the same check to support incidents, RMA analysis, lead scoring and operational audits: compare the visible wins with silent accounts, dropped cases and missing records before choosing where to act.',
+        ],
+        media: [
+          {
+            src: '/images/survivorship-bias-aircraft.svg',
+            alt: 'Diagram of a returning aircraft with red damage markers clustered on its wings and tail, beside the question: where are the aircraft that never returned?',
+            caption: 'The returning aircraft is the dataset you can see. The missing aircraft is the evidence you cannot.',
+          },
+          {
+            src: '/images/survivorship-bias-evidence.svg',
+            alt: 'Two-panel survivorship bias diagram comparing damage observed on returning planes with unobserved fatal damage on missing planes, followed by three investigation steps.',
+            caption: 'Wald’s insight changes the investigation: do not just map where survivors were hit; investigate what the missing evidence means.',
+          },
+        ],
+      },
       {
         title: 'IT Associate - Systems and Applications Support (Consulting)',
         org: 'House and Hedges Real Estate',
@@ -364,7 +389,7 @@ export const LANDMARKS: readonly Landmark[] = [
         title: 'Project Argo',
         org: 'Motive',
         dates: 'Dec 2022',
-        points: ['Data analysis of 20K+ support cases behind a surge in Vehicle Gateway RMAs; the findings drove targeted training and RMAs fell after the pod launch.'],
+        points: ['Data analysis of 20K+ support cases behind a surge in Vehicle Gateway RMAs; the findings drove targeted training and RMAs fell after the pod launch.', 'The investigative habit behind it: do not only study the devices that came back through RMA; look for missing cohorts, silent failure paths and cases that never entered the visible queue.'],
       },
       {
         title: 'Dolibarr ERP for Courtesies Gift Shop',
@@ -380,11 +405,11 @@ export const LANDMARKS: readonly Landmark[] = [
       },
     ],
     stats: [
-      { value: '8', label: 'featured builds' },
+      { value: '9', label: 'projects & investigations' },
       { value: '20K+', label: 'cases analysed (Argo)' },
       { value: '100%', label: 'paperless HR' },
     ],
-    skills: ['Python', 'Property Finder API', 'Dolibarr', 'Odoo', 'Chrome extensions', 'Google Colab', 'ETL', 'KPI dashboards'],
+    skills: ['Investigative data analysis', 'Survivorship bias', 'Python', 'Property Finder API', 'Dolibarr', 'Odoo', 'Chrome extensions', 'Google Colab', 'ETL', 'KPI dashboards'],
     links: [{ label: 'Work sample', url: 'https://docs.google.com/document/d/1vo3jjGIFvmfPiQcReqZkGMC1Z94Nu3QtGEHBFQUuiFg/edit?tab=t.0' }],
     color: '#5c7cfa',
   },
