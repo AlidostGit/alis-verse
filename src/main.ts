@@ -1,6 +1,7 @@
 import './styles/main.css'
 import type * as THREE from 'three'
 import { inject } from '@vercel/analytics'
+import { injectSpeedInsights } from '@vercel/speed-insights'
 import { Audio } from './engine/audio'
 import { I18n } from './engine/i18n'
 import { Input } from './engine/input'
@@ -12,8 +13,9 @@ import { CHAPTERS, LANDMARKS, type LandmarkId } from './game/portfolio'
 import { TouchControls } from './ui/touch'
 import { Ui, type CompassPip } from './ui/ui'
 
-// Initialize Vercel Web Analytics
+// Initialize Vercel Web Analytics and Speed Insights
 inject()
+injectSpeedInsights()
 
 // Plain-text fallback: wired independently of the 3D boot sequence below, so "View as text"
 // and the auto-reveal on a failed boot (see boot().catch()) both work even if WebGL is
