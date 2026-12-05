@@ -3,7 +3,7 @@ import type { I18n } from '../engine/i18n'
 import type { Input } from '../engine/input'
 import { type Quality, type SaveData, type SaveStore } from '../engine/save'
 import type { Caption } from '../game/game'
-import { LANDMARKS, PROFILE, landmark, type Landmark, type LandmarkId } from '../game/portfolio'
+import { FAST_SCAN_HIGHLIGHTS, LANDMARKS, PROFILE, landmark, type Landmark, type LandmarkId } from '../game/portfolio'
 import { personalize, type Line, type Target } from '../game/story'
 
 export type Screen = 'boot' | 'title' | 'hud' | 'pause' | 'settings'
@@ -15,6 +15,8 @@ export type UiActions = {
   /** The portfolio panel closed (gesture = closed by the visitor, so the pointer may relock). */
   panelClosed: (gesture: boolean) => void
   retry: () => void
+  /** Chapter quick-jump (HUD): open a chapter's story card directly, skipping the walk there. */
+  jumpTo: (id: LandmarkId) => void
 }
 /** One compass pip: bearing from the view (radians, 0 = ahead, + = right). */
 export type CompassPip = { id: LandmarkId; angle: number; dist: number; done: boolean }
@@ -72,6 +74,7 @@ export class Ui {
   }
   private activate(screen: Screen): void {
     this.screen = screen
+    this.closeQuickJump()
     for (const el of this.qa('[data-screen]')) {
       const active = el.dataset.screen === screen
       el.classList.toggle('is-active', active)
@@ -304,7 +307,24 @@ export class Ui {
       case 'close-panel':
       case 'panel-backdrop': this.closePanel(true); break
       case 'pause': window.dispatchEvent(new CustomEvent('game:pause')); break
+      case 'toggle-quickjump': this.toggleQuickJump(); break
+      case 'jump-chapter':
+        this.closeQuickJump()
+        this.actions.jumpTo(target.dataset.chapter as LandmarkId)
+        break
     }
+  }
+  private toggleQuickJump(): void {
+    const el = this.q('.quickjump')
+    const open = !el.classList.contains('is-open')
+    el.classList.toggle('is-open', open)
+    el.querySelector('.quickjump-toggle')!.setAttribute('aria-expanded', String(open))
+  }
+  private closeQuickJump(): void {
+    const el = this.root.querySelector('.quickjump')
+    if (!el) return
+    el.classList.remove('is-open')
+    el.querySelector('.quickjump-toggle')?.setAttribute('aria-expanded', 'false')
   }
   private onInput(e: Event): void {
     const el = e.target as HTMLInputElement
@@ -431,9 +451,24 @@ export class Ui {
     const toggle = (setting: string, label: string) =>
       `<div class="row"><span data-i18n="${label}"></span><button data-nav class="toggle" data-setting="${setting}" aria-pressed="false"><i></i><span></span></button></div>`
     const linkedinLink = (cls: string) =>
-      `<a data-nav class="linkedin ${cls}" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">${LINKEDIN_SVG}<span data-i18n="linkedin.label"></span></a>`
-    const github = `<a data-nav class="linkedin github" href="${PROFILE.github}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>`
+      `<a data-nav class="linkedin ${cls}" data-track-social="linkedin" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">${LINKEDIN_SVG}<span data-i18n="linkedin.label"></span></a>`
+    const github = `<a data-nav class="linkedin github" data-track-social="github" href="${PROFILE.github}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>`
     const linkedin = (cls: string) => `<div class="social ${cls}">${linkedinLink('')}${github}</div>`
+    // Recruiter fast-scan card: the facts a 5-second glance needs, above the Enter/View-as-text
+    // controls. CV only renders once PROFILE.cv is filled in (see the TODO in portfolio.ts).
+    const scanLinks = [
+      { label: this.i18n.t('linkedin.label'), url: PROFILE.linkedin, platform: 'linkedin' },
+      { label: 'GitHub', url: PROFILE.github, platform: 'github' },
+      ...(PROFILE.cv ? [{ label: 'CV', url: PROFILE.cv, platform: 'cv' }] : []),
+    ]
+    const scanCard = `
+    <div class="scan-card" aria-label="Quick summary for recruiters">
+      <p class="scan-kicker">${escapeHtml(PROFILE.headline)}</p>
+      <ul class="scan-chips">${FAST_SCAN_HIGHLIGHTS.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+      <div class="scan-links">${scanLinks
+        .map(l => `<a class="scan-link" data-track-social="${l.platform}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
+        .join('')}</div>
+    </div>`
     return /* html */ `
 <section class="screen screen-boot is-active" data-screen="boot">
   <img class="boot-icon" src="/favicon.png" alt="" width="72" height="72">
@@ -451,6 +486,7 @@ export class Ui {
     <h1 class="title-name" data-i18n="game.title"></h1>
     <p class="title-sub" data-i18n="game.subtitle"></p>
     <p class="title-tagline" data-i18n="game.tagline"></p>
+    ${scanCard}
     <nav class="menu">
       <button data-nav class="btn btn-primary" data-action="play"><span data-i18n="menu.play"></span></button>
     </nav>
@@ -464,6 +500,14 @@ export class Ui {
   <div class="chapters" role="img">
     <div class="chapters-pips">${LANDMARKS.map(l => `<i data-chapter="${l.id}" style="--c:${l.color}" title="${escapeHtml(l.label)}"></i>`).join('')}</div>
     <small class="chapters-count"></small>
+  </div>
+  <div class="quickjump">
+    <button class="quickjump-toggle" data-action="toggle-quickjump" aria-expanded="false" aria-haspopup="true">
+      <span data-i18n="quickjump.toggle"></span><i class="quickjump-caret" aria-hidden="true"></i>
+    </button>
+    <ul class="quickjump-list" role="menu">${LANDMARKS.map(
+      l => `<li role="none"><button role="menuitem" data-action="jump-chapter" data-chapter="${l.id}" style="--c:${l.color}"><i aria-hidden="true"></i><span>${escapeHtml(l.label)}</span></button></li>`,
+    ).join('')}</ul>
   </div>
   <div class="compass" aria-hidden="true">
     <div class="compass-track">${LANDMARKS.map(l => `<i data-pip="${l.id}" style="--c:${l.color}" hidden></i>`).join('')}<b class="compass-tick"></b></div>
@@ -547,8 +591,10 @@ export function renderPanel(l: Landmark): string {
     .join('')
   const skills = `<div class="panel-skills">${l.skills.map(s => `<span>${e(s)}</span>`).join('')}</div>`
   const links = [...(l.links ?? []), ...(l.links?.some(x => x.url === PROFILE.linkedin) ? [] : [{ label: 'LinkedIn profile', url: PROFILE.linkedin }])]
+  // click_social covers LinkedIn/GitHub/email links wherever they show up, including here.
+  const socialPlatform = (url: string) => (url.includes('linkedin.com') ? 'linkedin' : url.includes('github.com') ? 'github' : url.startsWith('mailto:') ? 'email' : 'other')
   const foot = `<footer class="panel-links">${links
-    .map(x => `<a href="${e(x.url)}" target="_blank" rel="noopener noreferrer">${e(x.label)}</a>`)
+    .map(x => `<a href="${e(x.url)}" target="_blank" rel="noopener noreferrer" data-track-social="${socialPlatform(x.url)}">${e(x.label)}</a>`)
     .join('')}</footer>`
   const story = l.story
     ? `<aside class="panel-story"><p class="panel-story-tale"><b>The story</b>${e(l.story.tale)}</p><p class="panel-story-learned"><b>What Ali learned</b>${e(l.story.learned)}</p></aside>`

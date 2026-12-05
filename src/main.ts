@@ -1,6 +1,6 @@
 import './styles/main.css'
 import type * as THREE from 'three'
-import { inject } from '@vercel/analytics'
+import { inject, track as trackEvent } from '@vercel/analytics'
 import { Audio } from './engine/audio'
 import { I18n } from './engine/i18n'
 import { Input } from './engine/input'
@@ -15,12 +15,22 @@ import { Ui, type CompassPip } from './ui/ui'
 // Initialize Vercel Web Analytics
 inject()
 
+// click_social: fires for any LinkedIn/GitHub/CV/email link anywhere on the page (title scan
+// card, HUD, pause screen, chapter panels, text fallback), tagged with data-track-social by the
+// element that renders it. A plain delegated listener, so it never interferes with the link's
+// own default navigation (target="_blank" tabs still open normally).
+document.addEventListener('click', e => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track-social]')
+  if (el) trackEvent('click_social', { platform: el.dataset.trackSocial! })
+})
+
 // Plain-text fallback: wired independently of the 3D boot sequence below, so "View as text"
 // and the auto-reveal on a failed boot (see boot().catch()) both work even if WebGL is
 // unavailable or the scene never loads.
 const textFallback = document.getElementById('text-fallback')
 function openTextFallback(): void {
   textFallback?.classList.add('is-open')
+  trackEvent('open_text_view')
 }
 function closeTextFallback(): void {
   textFallback?.classList.remove('is-open')
@@ -57,6 +67,7 @@ async function boot(): Promise<void> {
   const play = () => {
     if (!game) return
     wake()
+    trackEvent('enter_3d_world')
     game.start()
     ui.show('hud')
     loop.resetAccumulator()
@@ -99,6 +110,10 @@ async function boot(): Promise<void> {
       announceChapter()
     },
     retry: () => location.reload(),
+    jumpTo: id => {
+      if (!game || game.mode !== 'playing') return
+      openChapter(id)
+    },
   })
   ui.show('boot')
   applySettings(save.data)
@@ -168,6 +183,7 @@ async function boot(): Promise<void> {
     g.frozen = true
     ui.closeTalk()
     audio.play('talk')
+    trackEvent('open_landmark', { chapter: id })
     if (!opened.has(id)) {
       opened.add(id)
       pendingAnnounce = true

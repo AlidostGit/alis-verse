@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { CHAPTERS, LANDMARKS, PROFILE, landmark } from '../src/game/portfolio'
+import { CHAPTERS, FAST_SCAN_HIGHLIGHTS, LANDMARKS, PROFILE, landmark } from '../src/game/portfolio'
 import { PLACEMENTS } from '../src/game/landmarks'
 import { renderPanel } from '../src/ui/ui'
 import { existsSync } from 'node:fs'
@@ -46,6 +46,23 @@ describe('portfolio content', () => {
     }
     expect(html).toContain('panel-media')
     expect(html).toContain('loading="lazy"')
+  })
+  test('fast-scan highlights are real facts already stated elsewhere, not new claims', () => {
+    expect(FAST_SCAN_HIGHLIGHTS).toHaveLength(3)
+    const text = FAST_SCAN_HIGHLIGHTS.join(' ')
+    expect(text).toContain('The Waste Lab')
+    expect(text).toContain('Music Tribe')
+    expect(text).toContain('Motive')
+    // The SKU figure must match the one already shown on the Music Tribe landmark's stat chip.
+    const musicTribeSkus = landmark('musictribe').stats?.find(s => s.label.includes('SKU'))?.value
+    expect(musicTribeSkus).toBeDefined()
+    expect(text).toContain(musicTribeSkus!)
+    // "5 yrs @ Motive" must match the tenure already stated in the profile summary.
+    expect(PROFILE.summary).toContain('Five years at Motive')
+  })
+  test('the CV link only renders once a real URL is set (no invented/dead link)', () => {
+    if (!PROFILE.cv) return
+    expect(PROFILE.cv.startsWith('http') || PROFILE.cv.startsWith('/')).toBe(true)
   })
   test('gaming and game development are presented as hobbies, not professional skills', () => {
     const play = landmark('play')

@@ -11,6 +11,10 @@ export const PROFILE = {
   email: 'ad.bandanna@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ali-dost-0a24a4113/',
   github: 'https://github.com/AlidostGit',
+  // TODO(Ali): add a public CV/resume link (a hosted PDF URL, or drop a file under public/ such
+  // as /cv.pdf and point this at it). The title-screen fast-scan card only shows a CV link once
+  // this is non-empty, so nothing is invented or broken while it's blank.
+  cv: '' as string,
   motto: 'If knowledge is power, learning is my superpower.',
   mission:
     'I build the systems that make sustainability operations run. The mission underneath all of it is closing the food-to-soil loop: helping businesses divert food waste from landfills, track it with precision, and turn it into something useful.',
@@ -576,6 +580,17 @@ export const LANDMARKS: readonly Landmark[] = [
 ]
 
 export const CHAPTERS: readonly LandmarkId[] = LANDMARKS.map(l => l.id)
+
+/**
+ * The title-screen "fast scan" card: the three hardest-impact facts a recruiter needs inside a
+ * few seconds, worded as "role @ org". Pulled from the same figures already stated in LANDMARKS
+ * and PROFILE.summary above (not new claims) so a test can assert they never drift apart.
+ */
+export const FAST_SCAN_HIGHLIGHTS: readonly string[] = [
+  'Technical Lead · The Waste Lab',
+  'AI demand forecasting across 3,800+ SKUs · Music Tribe',
+  '5 yrs @ Motive leading an enterprise API support pod',
+]
 
 export function landmark(id: LandmarkId): Landmark {
   const l = LANDMARKS.find(x => x.id === id)
