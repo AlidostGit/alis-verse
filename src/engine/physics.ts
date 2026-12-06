@@ -1,13 +1,15 @@
-import RAPIER from '@dimforge/rapier3d-compat'
+import RAPIER from '@dimforge/rapier3d'
 import * as THREE from 'three'
 
 export { RAPIER }
 
-/** Initialise the Rapier WASM module once, before creating any `Physics`. */
-let ready: Promise<void> | undefined
+/**
+ * The pure-ESM @dimforge/rapier3d package resolves its WASM via a top-level await inside the
+ * module itself (handled by vite-plugin-wasm), so by the time this dynamically-imported module
+ * (see main.ts) finishes resolving, RAPIER is already fully ready - nothing to initialise.
+ */
 export function initPhysics(): Promise<void> {
-  ready ??= RAPIER.init()
-  return ready
+  return Promise.resolve()
 }
 
 type Binding = { body: RAPIER.RigidBody; object: THREE.Object3D; prev: THREE.Vector3; prevRot: THREE.Quaternion }
