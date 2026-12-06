@@ -272,7 +272,7 @@ export const LANDMARKS: readonly Landmark[] = [
     intro:
       'The newest landmark, and the one Ali is proudest of: software that helps businesses divert food waste from landfill, track it with precision and turn it back into soil. He cares about where this one lands.',
     story: {
-      tale: 'Drivers used to log collections on paper. Paper, it turns out, has no audit trail, no search bar and no resistance to rain. So Ali shipped a driver app. Now the only thing that still gets composted is the food.',
+      tale: 'Drivers used to log collections on paper. Paper, it turns out, has no audit trail, no search bar and no resistance to rain. So Ali shipped a driver app. Now the only thing that still gets composted is the food waste.',
       learned: 'Full product ownership: discovery with drivers, scope trade-offs, writing Go at noon and patching servers at midnight. Technical lead, product manager and occasional IT department, all in one hoodie.',
     },
     roles: [
